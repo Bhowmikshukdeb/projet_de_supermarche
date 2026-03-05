@@ -1,0 +1,330 @@
+body {
+    font-family: Arial, sans-serif;
+    background: url('../public/img/bg.avif') no-repeat center center fixed;;
+    background-position: cover;
+    text-align: center;
+    margin: 0;
+}
+.box {
+    width: 50%;
+    margin: 80px auto;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 30px;
+    border-radius: 15px; /* Coins arrondis */
+    box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+}
+h1 {
+    color: #2c3e50;
+    border-bottom: 2px solid #27ae60;
+    padding-bottom: 10px;
+}
+
+h2{
+    color: #34495e;
+}
+select {
+    width: 250px;
+    height: 130px;
+    margin: 20px 0;
+    font-size: 16px;
+    border: 1px solid #bdc3c7;
+    border-radius: 5px;
+    padding: 10px;
+}
+.btn-group {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+button {
+    padding: 10px 20px;
+    font-size: 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    color: white;
+    font-weight: bold;
+}
+
+#btnRetour { background-color: #95a5a6; } 
+#btnValider { background-color: #27ae60; } 
+#btnAnnuler { background-color: #e74c3c; }
+
+button:hover {
+    opacity: 0.8;
+}
+.btn-group {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 10px;
+}
+
+/* Styles pour les détails du produit */
+.img-container {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.product-img {
+    width: 200px;
+    border-radius: 10px;
+    border: 2px solid #ccc;
+}
+
+.no-img {
+    color: #999;
+    font-style: italic;
+}
+
+.info-container {
+    text-align: left;
+    margin-bottom: 20px;
+    line-height: 2;
+}
+
+
+/* Styles pour les boutons de la page d'accueil */
+.btn-group-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.btn-group-vertical button {
+    width: 100%;
+    padding: 15px;
+    font-size: 16px;
+    font-weight: bold;
+    background-color: #4CAF50; 
+    color: white; 
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1); 
+    transition: background-color 0.3s ease;
+}
+
+.btn-group-vertical button:hover {
+    background-color: #45a049; 
+}
+
+
+/* Styles pour la section Quantité */
+.quantite-container {
+    margin: 20px 0;
+    padding: 15px;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+.input-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.input-group label {
+    font-weight: bold;
+    color: #333;
+}
+
+.input-group input {
+    width: 80px;
+    padding: 8px;
+    text-align: center;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 16px;
+}
+
+/* Le champ de prix est grisé car on ne peut pas le modifier */
+.input-group input[readonly] {
+    background-color: #e9ecef;
+    color: #555;
+    cursor: not-allowed;
+}
+
+
+
+#btnValiderQuantite {
+    background-color: #4CAF50;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+
+
+/* Styles pour la page Facture */
+.facture-box {
+    max-width: 800px;
+}
+
+.facture-header {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    font-size: 14px;
+    text-align: left;
+}
+
+.store-info {
+    text-align: right;
+}
+
+.facture-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-bottom: 20px;
+}
+
+.facture-table th, .facture-table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+    text-align: left;
+}
+
+.center-text { text-align: center; }
+.right-text { text-align: right; }
+
+.facture-totals {
+    text-align: right;
+    line-height: 1.8;
+    margin-bottom: 20px;
+}
+
+.facture-totals span {
+    display: inline-block;
+    width: 100px;
+}
+
+.merci-msg {
+    text-align: center;
+    font-style: italic;
+    margin-bottom: 30px;
+}
+
+.facture-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+}
+
+.facture-btns button {
+    padding: 10px 15px;
+    font-size: 14px;
+}
+
+.btn-primary {
+    background-color: #4CAF50;
+    color: white;
+}
+
+
+
+/* Styles pour les boutons de la page Facture */
+.facture-btns button {
+    padding: 10px 15px;
+    font-size: 14px;
+    background-color: #6c757d; 
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+
+.facture-btns button.btn-primary {
+    background-color: #4CAF50;
+}
+
+.facture-btns button:hover {
+    opacity: 0.8; 
+}
+
+.facture-btns button {
+    background-color: #6c757d;
+    color: white;
+}
+
+/* --- Styles pour la page Inscription --- */
+
+.inscription-box {
+    max-width: 500px;
+}
+
+.inscription-subtitle {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.inscription-btns {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 15px; /
+}
+
+/* Annuler  */
+.btn-secondary {
+    background-color: #6c757d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.btn-secondary:hover {
+    background-color: #5a6268;
+}
+
+/* Valider  */
+.btn-primary {
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* --- Styles pour les champs de saisie du formulaire --- */
+.input-group {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.input-group label {
+    flex: 1; /* Le label prend une partie de l'espace */
+    text-align: left;
+    font-weight: bold;
+    margin-right: 10px;
+}
+
+.input-group input {
+    flex: 2; /* Le champ de saisie prend plus d'espace */
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 100%; /* Le champ prend toute la largeur disponible */
+}
+
+/* Style lors de la sélection du champ */
+.input-group input:focus {
+    outline: none;
+    border-color: #4CAF50; 
+}
