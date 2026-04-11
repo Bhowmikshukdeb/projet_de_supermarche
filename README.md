@@ -67,8 +67,8 @@ Pour tester le projet sur votre machine locale via un serveur comme **XAMPP**, *
 Pour faciliter l'évaluation du projet, voici des comptes pré-configurés :
 
 **Compte Client :**
-* Email / Identifiant : `[Ton_Email_De_Test]`
-* Mot de passe : `[Ton_Mot_De_Passe_De_Test]`
+* Email / Identifiant : `[votre_Email_De_Test]`
+* Mot de passe : `[votre_Mot_De_Passe_De_Test]`
 
 **Compte Administrateur (Privilèges complets) :**
 * Identifiant : `admin`
@@ -84,11 +84,3 @@ Pour faciliter l'évaluation du projet, voici des comptes pré-configurés :
 👤 **Auteur :** Shukdeb BHOWMIK
 🎓 **Cadre :** Épreuve E6 - BTS SIO SLAM (2026)
 ```
-
-***
-
-**Ce qu'il te reste à faire :**
-1. Remplace les parties entre crochets `[...]` (comme ton lien Git, ou tes identifiants de test). C'est très important de donner des identifiants valides pour que le jury n'ait pas à chercher dans ta base de données pour tester ton site.
-2. Si tu mets ton schéma UML ou ta base de données dans un dossier, indique-le bien.
-
-C'est un README qui va droit au but, technique, et qui met en valeur tes choix d'architecture. Ça va faire très bonne impression.
