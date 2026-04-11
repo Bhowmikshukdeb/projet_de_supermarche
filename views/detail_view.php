@@ -36,10 +36,13 @@
             <input type="hidden" id="produitIdHidden" value="<?php echo htmlspecialchars($produit['id_produit']); ?>">
         </div>
 
+
         <div class="btn-group">
-            <button onclick="window.history.back()" id="btnRetour">Retour</button>
-            <button id="btnValiderQuantite">Valider</button>
-            <button id="btnAnnuler" onclick="window.location.href='FamilleController.php'">Annuler</button>
+            <button class="btn-secondary" onclick="window.history.back()" id="btnRetour">Retour</button>
+            
+            <button class="btn-success" id="btnValiderQuantite">Valider</button>
+            
+            <button class="btn-danger" id="btnAnnuler" onclick="window.location.href='FamilleController.php'">Annuler</button>
         </div>
     </div>
 

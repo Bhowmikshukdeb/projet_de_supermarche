@@ -25,10 +25,9 @@
         </select>
 
         <div class="btn-group">
-            <a href="FamilleController.php" style="text-decoration: none;">
-                <button id="btnRetour">Retour</button>
-            </a>
-            <button id="btnValider">Valider</button>
+            <button type="button" id="btnRetour" class="btn-secondary" onclick="window.location.href='FamilleController.php'">Retour</button>
+            
+            <button type="button" id="btnValider" class="btn-success">Valider</button>
         </div>
     </div>
     <script src="../public/script.js?v=3"></script>

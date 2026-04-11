@@ -1,36 +1,56 @@
 <?php
-// 1. Inclure la connexion et le modèle
+// InscriptionController.php - Gère l'inscription des nouveaux adhérents
+session_start();
 require_once '../config/connexion.php';
-require_once '../models/ClientModel.php';
 
-// 2. Vérifier si le formulaire a été soumis
-if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['valider'])) {
-    
-    // 3. Vérifier si les mots de passe correspondent
-    if ($_POST['mdp'] === $_POST['confirm_mdp']) {
-        
-        // 4. Préparer uniquement les données qui existent dans la table 'adherent'
-        $donnees = [
-            'nom' => $_POST['nom'],
-            'prenom' => $_POST['prenom'],
-            'adresse' => $_POST['adresse'],
-            'ville' => $_POST['ville'],
-            'mot_de_passe' => $_POST['mdp'], // Mapper 'mdp' vers 'mot_de_passe'
-            'date_naissance' => $_POST['date_naissance'],
-            'points' => !empty($_POST['points']) ? $_POST['points'] : 0
-        ];
+$message_erreur = "";
+$message_success = "";
 
-        // 5. Sauvegarder dans la base de données
-        if (ajouterClient($donnees)) {
-            // Rediriger vers l'accueil après l'inscription réussie
-            header("Location: AccueilController.php");
-            exit;
-        }
+if (isset($_POST['valider'])) {
+    // Récupération et nettoyage des données du formulaire
+    $nom = trim($_POST['nom']);
+    $prenom = trim($_POST['prenom']);
+    $adresse = trim($_POST['adresse']);
+    $ville = trim($_POST['ville']);
+    $code_postal = trim($_POST['code_postal']);
+    $mdp = $_POST['mdp'];
+    $confirm_mdp = $_POST['confirm_mdp'];
+    $date_naissance = $_POST['date_naissance'];
+    $mot_magique = trim($_POST['mot_magique']);
+
+    // 1. Vérifier si les deux mots de passe correspondent
+    if ($mdp !== $confirm_mdp) {
+        $message_erreur = "Erreur : Les mots de passe ne correspondent pas.";
     } else {
-        // Alerte si les mots de passe sont différents
-        echo "<script>alert('Les mots de passe ne correspondent pas !');</script>";
+        // 2. BACKEND SECURITY : Vérification des conditions du mot de passe
+        $majuscule = preg_match('@[A-Z]@', $mdp);
+        $minuscule = preg_match('@[a-z]@', $mdp);
+        $chiffre   = preg_match('@[0-9]@', $mdp);
+        $special   = preg_match('@[^\w]@', $mdp); // Cherche un caractère spécial
+
+        if (!$majuscule || !$minuscule || !$chiffre || !$special || strlen($mdp) < 8) {
+            $message_erreur = "Erreur de sécurité : Le mot de passe doit contenir au moins 8 caractères, une majuscule, une minuscule, un chiffre et un caractère spécial.";
+        } else {
+            // 3. Si tout est bon, on sécurise (hache) le mot de passe
+            $mdp_hash = password_hash($mdp, PASSWORD_DEFAULT);
+
+            try {
+                $bdd = getBdd();
+                
+                // 4. Insertion dans la base de données (Table adherent)
+                $sql = "INSERT INTO adherent (nom, prenom, adresse, code_postal, ville, mot_de_passe, date_naissance, mot_magique) 
+                        VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+                $stmt = $bdd->prepare($sql);
+                $stmt->execute([$nom, $prenom, $adresse, $code_postal, $ville, $mdp_hash, $date_naissance, $mot_magique]);
+
+                $message_success = "Votre compte a été créé avec succès !";
+            } catch (Exception $e) {
+                $message_erreur = "Erreur lors de l'inscription dans la base de données : " . $e->getMessage();
+            }
+        }
     }
 }
 
-// 6. Charger la page d'inscription (design)
+// Charger la vue
 require_once '../views/inscription_view.php';
+?>

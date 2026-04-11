@@ -3,18 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <title>Supermarché 2.0</title>
-    <link rel="stylesheet" href="../public/style.css">
+    <link rel="stylesheet" href="../public/style.css?v=3">
 </head>
 <body>
-    <div class="box">
-        <h1>Bienvenue au supermarché 2.0</h1>
-        <h2>Choix de la famille de produits</h2>
+    <div class="box admin-box">
+        <h1 class="text-success">Bienvenue au supermarché 2.0</h1>
+        <h2 class="admin-subtitle">Choix de la famille de produits</h2>
 
-        <select size="5" id="familleSelect">
+        <select size="5" id="familleSelect" class="form-control" style="margin-bottom: 20px;">
             <?php
-            // Vérifier s'il y a des données dans la variable $familles
             if (!empty($familles)) {
-                // Boucle pour afficher chaque famille de la base de données
                 foreach ($familles as $famille) {
                     echo '<option value="' . $famille['id_famille'] . '">' . htmlspecialchars($famille['nom_famille']) . '</option>';
                 }
@@ -25,13 +23,12 @@
         </select>
 
         <div class="btn-group">
-            <button id="btnRetour" onclick="window.location.href='AccueilController.php'">Retour</button>
+            <button type="button" class="btn-secondary" onclick="window.location.href='AccueilController.php'">Retour</button>
     
-            <button id="btnValider">Valider</button>
+            <button type="button" class="btn-primary btn-success" id="btnValider">Valider</button>
     
-            <button id="btnAnnuler" onclick="window.location.href='AccueilController.php'">Annuler</button>
+            <button type="button" class="btn-danger" onclick="window.location.href='AccueilController.php'">Annuler</button>
         </div>
-
-    <script src="../public/script.js?v=2"></script>
+    </div> <script src="../public/script.js?v=3"></script>
 </body>
 </html>

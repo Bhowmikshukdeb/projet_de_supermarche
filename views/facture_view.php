@@ -58,10 +58,11 @@
         <p class="merci-msg">Le supermarché Trouvetout vous remercie et vous souhaite bonne journée</p>
 
         <div class="btn-group facture-btns">
-            <button onclick="window.history.back()">Autre Produit</button>
-            <button onclick="window.location.href='FamilleController.php'">Autre Famille</button>
-            <button onclick="window.location.href='FactureController.php?action=vider'">Annuler la commande</button>
-            <button class="btn-primary" onclick="window.print()">Valider Imprimer</button>
+            <button type="button" class="btn-secondary" onclick="window.location.href='ProduitController.php?id_famille=<?php echo isset($_SESSION['id_famille']) ? $_SESSION['id_famille'] : ''; ?>'">Autre Produit</button>
+            
+            <button type="button" class="btn-secondary" onclick="window.location.href='FamilleController.php'">Autre Famille</button>
+            <button type="button" class="btn-danger" onclick="window.location.href='FactureController.php?action=vider'">Annuler la commande</button>
+            <button type="button" class="btn-primary" onclick="window.print()">Valider Imprimer</button>
         </div>
     </div>
 
