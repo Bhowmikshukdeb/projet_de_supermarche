@@ -49,7 +49,7 @@ Pour tester le projet sur votre machine locale via un serveur comme **XAMPP**, *
 
 1. **Cloner le dépôt** dans le dossier de votre serveur web (ex: `C:/xampp/htdocs/`) :
    ```bash
-   git clone [COLLE_ICI_LE_LIEN_DE_votre_REPO_GIT]
+   git clone [https://github.com/Bhowmikshukdeb/projet_de_supermarche]
    cd supermarche
    ```
 
